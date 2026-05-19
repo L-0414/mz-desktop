@@ -1,0 +1,27 @@
+{
+  "name": "mz-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop query app for MZ account data.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "latest",
+    "@tauri-apps/plugin-notification": "latest",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "latest",
+    "@vitejs/plugin-react": "latest",
+    "esbuild": "latest",
+    "vite": "latest"
+  }
+}
