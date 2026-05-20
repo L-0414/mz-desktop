@@ -32,11 +32,12 @@ const sortOptions = [
 ];
 
 const countOptions = Array.from({ length: 19 }, (_, index) => String(index + 1));
+const defaultPinnedServers = ["乘风破浪"];
 
 const initialFilters = {
   keyword: "",
   platform: "",
-  server: "",
+  server: defaultPinnedServers[0] || "",
   count: "",
   sort: "",
   heroes: [],
@@ -45,7 +46,6 @@ const initialFilters = {
 const heroGroupsKey = "mz.heroGroups";
 const legacyFavoriteHeroesKey = "mz.favoriteHeroes";
 const pinnedServersKey = "mz.pinnedServers";
-const defaultPinnedServers = ["乘风破浪"];
 
 function createHeroGroup(name, heroes = []) {
   return {
@@ -349,10 +349,14 @@ function App() {
         if (ignore) return;
         setServers(serverPayload.rows);
         setHeroes(heroPayload);
-        setFilters((current) => ({
-          ...current,
-          server: current.server || defaultPinnedServers[0] || pinnedServers[0] || serverPayload.rows[0]?.server || "",
-        }));
+        setFilters((current) => {
+          if (current.server) return current;
+
+          return {
+            ...current,
+            server: defaultPinnedServers[0] || pinnedServers[0] || serverPayload.rows[0]?.server || "",
+          };
+        });
       } catch (loadError) {
         if (!ignore) {
           setError(loadError.message || "筛选项加载失败");

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "梦战初始号查询",
+  "productName": "梦战初始号",
   "version": "0.1.0",
   "identifier": "com.lvzh.mzdesktop",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "梦战初始号查询",
+        "title": "梦战初始号",
         "width": 1220,
         "height": 820,
         "minWidth": 940,
